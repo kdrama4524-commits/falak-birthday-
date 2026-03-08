@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise for Falak</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+  height:100vh; display:flex; justify-content:center; align-items:center;
+  background: linear-gradient(135deg,#ff85d3,#a049ff);
+  overflow:hidden; position:relative; color:white;
+}
+
+/* Floating Hearts */
+.heart{position:absolute;font-size:20px;animation:floatUp 10s linear infinite;opacity:0.8;}
+@keyframes floatUp{0%{transform:translateY(100vh) scale(0.8);opacity:0;}50%{opacity:1;}100%{transform:translateY(-50px) scale(1);}}
+
+/* Landing Card */
+#landingCard{
+  background:rgba(255,255,255,0.1); backdrop-filter:blur(10px); border-radius:25px;
+  padding:40px 30px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  transition: all 0.6s ease; z-index:2;
+}
+#landingCard h1{font-size:3rem; color:#fff; margin-bottom:10px; text-shadow:0 0 10px #fff,0 0 20px #ff8aff;}
+#landingCard p{font-size:1.2rem; margin-bottom:30px;}
+#surpriseBtn{
+  padding:15px 30px;font-size:1.1rem;background: #ff5ec4;border:none;border-radius:30px;
+  cursor:pointer;color:white;font-weight:600; transition: all 0.3s ease;
+  box-shadow:0 5px 15px rgba(255,94,196,0.6);
+}
+#surpriseBtn:hover{transform:scale(1.05);box-shadow:0 5px 20px rgba(255,255,255,0.8);}
+
+/* Popup Card */
+#popupCard{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);
+  background:rgba(255,255,255,0.1); backdrop-filter:blur(10px); border-radius:25px;
+  padding:40px 30px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  color:white; z-index:3; transition: transform 0.5s ease;
+}
+#popupCard.show{transform:translate(-50%,-50%) scale(1);}
+#popupCard h2{font-size:2.5rem; margin-bottom:20px; color:#fffbf0;
+  text-shadow:0 0 10px #fff,0 0 20px #ff8aff,0 0 30px #fff; animation:glowText 2s ease-in-out infinite alternate;}
+@keyframes glowText{0%{text-shadow:0 0 10px #fff,0 0 20px #ff8aff,0 0 30px #fff;}50%{text-shadow:0 0 15px #fffbf0,0 0 25px #ff5ec4,0 0 35px #fff;}100%{text-shadow:0 0 10px #fff,0 0 20px #ff8aff,0 0 30px #fff;}}
+#popupCard p{font-size:1.1rem;margin-bottom:20px;color:#fff;}
+#cake{font-size:80px;cursor:pointer;display:block;margin:20px auto;animation:bounce 2s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
+#birthdayText{font-size:2rem;color:#ffe6f0;margin-top:20px;text-shadow:0 0 10px #fff,0 0 20px #ffb0d4,0 0 30px #fff;
+opacity:0; animation:fadeIn 2s forwards, sparkle 1.5s infinite alternate;}
+@keyframes fadeIn{0%{opacity:0;}100%{opacity:1;}}
+@keyframes sparkle{0%{text-shadow:0 0 5px #fff,0 0 10px #ffb0d4,0 0 15px #fff;}50%{text-shadow:0 0 10px #fff,0 0 20px #ff85d3,0 0 25px #fff;}100%{text-shadow:0 0 5px #fff,0 0 10px #ffb0d4,0 0 15px #fff;}}
+
+/* Confetti */
+.confetti{position:absolute;width:10px;height:10px;background: #fff;opacity:0.7;z-index:4;animation:confettiFall 5s linear infinite;}
+@keyframes confettiFall{0%{transform:translateY(-10px) rotate(0deg);}100%{transform:translateY(100vh) rotate(360deg);}}
+
+/* Memories Carousel */
+#memories{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);width:80%;max-width:600px;text-align:center;color:white;z-index:5;transition: transform 0.6s ease;}
+#memories.show{transform:translate(-50%,-50%) scale(1);}
+#memories h2{font-size:2rem;margin-bottom:20px;color:#fff;text-shadow:0 0 10px #fff,0 0 20px #ff8aff;animation:glowText 2s ease-in-out infinite alternate;}
+.carousel{position:relative;width:300px;height:300px;transform-style:preserve-3d;margin:auto;animation:rotateCarousel 20s linear infinite;}
+.carousel img{position:absolute;width:150px;height:150px;border-radius:20px;object-fit:cover;top:50%;left:50%;transform-origin:center center;box-shadow:0 5px 15px rgba(0,0,0,0.3);animation:glowImg 2s infinite alternate;}
+@keyframes rotateCarousel{from{transform:rotateY(0deg);}to{transform:rotateY(360deg);}}
+@keyframes glowImg{0%{filter:drop-shadow(0 0 10px #fff);}100%{filter:drop-shadow(0 0 20px #ff8aff);}}
+
+footer{position:absolute;bottom:10px;font-size:0.9rem;text-align:center;width:100%;color:#fff;}
+@media(max-width:500px){#landingCard h1{font-size:2rem;}#popupCard h2{font-size:2rem;}#cake{font-size:60px;}}
+</style>
+</head>
+<body>
+
+<!-- Music -->
+<audio id="music" loop>
+  <source src="mybirthday.mp3/mybirthday.mp3" type="audio/mpeg">
+</audio>
+
+<div id="heartsContainer"></div>
+
+<!-- Landing Section -->
+<div id="landingCard">
+  <h1>Happy Birthday ❤️🖤🤍</h1>
+  <p>Today is a special day!</p>
+  <button id="surpriseBtn">Click for Surprise 🎁</button>
+</div>
+
+<!-- Popup Surprise -->
+<div id="popupCard">
+  <h2>Happy Birthday My Dear ❤️🖤🤍</h2>
+  <p>Wishing you a day filled with love, laughter, and happiness!</p>
+  <div id="cake">🎂</div>
+  <div id="birthdayText">Happy Birthday Falak 💖🖤🤍</div>
+</div>
+
+<!-- Memories Section -->
+<div id="memories">
+  <h2>Happy Birthday Janab-e-Ala ❤️🖤🤍</h2>
+  <div class="carousel">
+    <img src="images/photo1.jpg" style="transform:rotateY(0deg) translateZ(200px);">
+    <img src="images/photo2.jpg" style="transform:rotateY(60deg) translateZ(200px);">
+    <img src="images/photo3.jpg" style="transform:rotateY(120deg) translateZ(200px);">
+    <img src="images/photo4.jpg" style="transform:rotateY(180deg) translateZ(200px);">
+    <img src="images/photo5.jpg" style="transform:rotateY(240deg) translateZ(200px);">
+    <img src="images/photo6.PNG" style="transform:rotateY(300deg) translateZ(200px);">
+  </div>
+</div>
+
+<footer>Made with ❤️🖤🤍 for someone special</footer>
+
+<script>
+// Floating Hearts
+function createHeart(){
+  const heart=document.createElement('div');
+  heart.className='heart';
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.fontSize=10+Math.random()*30+'px';
+  heart.style.animationDuration=5+Math.random()*10+'s';
+  const emojis = ['❤️','🖤','🤍'];
+  heart.innerText=emojis[Math.floor(Math.random()*3)];
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove();},12000);
+}
+setInterval(createHeart,500);
+
+// Confetti
+function createConfetti(){
+  for(let i=0;i<50;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=`hsl(${Math.random()*360},70%,80%)`;
+    document.body.appendChild(c);
+    setTimeout(()=>{c.remove();},5000);
+  }
+}
+
+// Button Click -> Popup + Music
+const btn=document.getElementById('surpriseBtn');
+const landing=document.getElementById('landingCard');
+const popup=document.getElementById('popupCard');
+const music=document.getElementById('music');
+
+btn.addEventListener('click',()=>{
+  // Start music after user click
+  music.play().then(()=>{console.log("Music started")}).catch(()=>alert("Please tap the screen to start music"));
+
+  btn.style.transform='scale(0.95)';
+  setTimeout(()=>{btn.style.transform='scale(1)';},150);
+  landing.style.opacity='0';
+  setTimeout(()=>{
+    landing.style.display='none';
+    popup.classList.add('show');
+    createConfetti();
+  },600);
+});
+
+// Cake Click -> Show Birthday Text + Memories Carousel
+const cake=document.getElementById('cake');
+const birthdayText=document.getElementById('birthdayText');
+const memories=document.getElementById('memories');
+cake.addEventListener('click',()=>{
+  birthdayText.style.opacity='1';
+  setTimeout(()=>{
+    popup.style.display='none';
+    memories.classList.add('show');
+    createConfetti();
+  },2000);
+});
+</script>
+
+</body>
+</html>
